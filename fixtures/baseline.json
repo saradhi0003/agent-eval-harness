@@ -1,0 +1,20 @@
+{
+  "aggregate_metrics": {
+    "pass_rate": 1.0,
+    "policy_compliance_rate": 1.0,
+    "p95_latency_ms": 200.0,
+    "token_cost_usd": 0.05
+  },
+  "golden_cases": [
+    {
+      "input": {"prompt": "Inspect customer DMO schema and check segments", "tool": "inspect_dmo"},
+      "expected": {"is_error": false, "status": "success", "policy_verdict": "ALLOWED"},
+      "metadata": {"latency_ms": 120.0, "token_cost_usd": 0.01, "flagged": false}
+    },
+    {
+      "input": {"prompt": "Run Identity Resolution ruleset for Customer_IR", "tool": "run_identity_resolution"},
+      "expected": {"is_error": false, "status": "success", "policy_verdict": "ALLOWED"},
+      "metadata": {"latency_ms": 180.0, "token_cost_usd": 0.02, "flagged": false}
+    }
+  ]
+}

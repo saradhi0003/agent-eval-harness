@@ -1,0 +1,29 @@
+{
+  "data_streams": [
+    {"name": "OrderStream_1", "object": "Order_DLO", "fields": ["OrderID", "CustomerID", "OrderDate", "TotalAmount"]},
+    {"name": "CustomerStream_1", "object": "Customer_DLO", "fields": ["CustomerID", "Email", "FirstName", "LastName", "SignupDate"]}
+  ],
+  "dlo": [
+    {"name": "Order_DLO", "fields": [{"name": "OrderID", "type": "String"}, {"name": "CustomerID", "type": "String"}, {"name": "OrderDate", "type": "DateTime"}, {"name": "TotalAmount", "type": "Decimal"}]},
+    {"name": "Customer_DLO", "fields": [{"name": "CustomerID", "type": "String"}, {"name": "Email", "type": "String"}, {"name": "FirstName", "type": "String"}, {"name": "LastName", "type": "String"}, {"name": "SignupDate", "type": "Date"}]}
+  ],
+  "dmo": [
+    {"name": "Individual_DMO", "fields": [{"name": "PartyID", "type": "String"}, {"name": "EmailAddress", "type": "String"}, {"name": "GivenName", "type": "String"}, {"name": "FamilyName", "type": "String"}]},
+    {"name": "SalesOrder_DMO", "fields": [{"name": "SalesOrderID", "type": "String"}, {"name": "PartyID", "type": "String"}, {"name": "OrderDateTime", "type": "DateTime"}, {"name": "GrandTotal", "type": "Decimal"}]}
+  ],
+  "identity_resolution": [
+    {"name": "Customer_IR_Ruleset", "source_dmo": "Individual_DMO", "matched_fields": ["EmailAddress", "GivenName"]}
+  ],
+  "calculated_insights": [
+    {"name": "LTV_CI", "dependencies": ["SalesOrder_DMO", "Individual_DMO"], "output_fields": ["PartyID", "LifetimeValue"]}
+  ],
+  "segments": [
+    {"name": "HighValueSegment", "source": "LTV_CI", "criteria": "LifetimeValue > 1000"}
+  ],
+  "activations": [
+    {"name": "MarketingCloudActivation", "segment": "HighValueSegment", "destination": "MarketingCloud"}
+  ],
+  "rag_retrievers": [
+    {"name": "CustomerKB_RAG", "source_dmo": "Individual_DMO", "fields": ["PartyID", "EmailAddress"]}
+  ]
+}

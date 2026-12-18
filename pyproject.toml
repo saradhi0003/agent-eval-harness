@@ -1,0 +1,31 @@
+[project]
+name = "agent-eval-harness"
+version = "0.1.0"
+description = "CI-Gated Pre-Deploy Impact & Failure-Mode Eval Harness for Agentic Workflows"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.4.0",
+    "click>=8.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+eval-harness = "eval_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/eval_harness"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+asyncio_mode = "auto"
