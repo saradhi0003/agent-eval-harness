@@ -79,3 +79,43 @@ graph TD
 ## GitHub Actions CI
 
 The included CI workflow (`.github/workflows/ci.yml`) runs `uv sync`, `pytest -v`, and `eval-harness run --suite all` on every PR and push to `main`.
+
+
+---
+
+## Salesforce Experience Cloud (`Eval_Run__c`) Export
+
+`eval-harness run` can turn a suite run into one Salesforce `Eval_Run__c` record. The Experience Cloud `/evals` screen reads that object, so no external database is needed.
+
+| `Eval_Run__c` field | Value |
+| --- | --- |
+| `Repo__c` | Repo label (default `saradhi0003/agent-eval-harness`, or `--repo`) |
+| `Commit_SHA__c` | `--commit-sha`, else `git rev-parse --short HEAD`, else `"unknown"` |
+| `Run_Timestamp__c` | ISO-8601 UTC, e.g. `2026-12-18T23:20:00Z` |
+| `Overall_Status__c` | `"PASS"` or `"FAIL"` |
+| `Gate_Passed__c` | `true` / `false` |
+| `Lineage_Diff__c` | JSON string of the lineage suite result (max 32,000 chars) |
+| `Injection_Checks__c` | JSON string of the security suite results (max 32,000 chars) |
+| `Fault_Sim__c` | JSON string of the fault simulation results (max 32,000 chars) |
+| `Trace_Regression__c` | JSON string of the trace gate result (max 32,000 chars) |
+| `Confluence_URL__c` | `--confluence-url` value; omitted when not passed |
+
+Suites that were not run (for example `--suite lineage`) are stored as `{"skipped": true}`.
+
+**Write the payload to a file** (for `sf data create record` or offline review):
+
+```bash
+uv run eval-harness run --suite all --export-salesforce-json eval_run.json
+# or print it: --export-salesforce-json -
+sf data create record --sobject Eval_Run__c --values "..." --target-org view-af
+```
+
+**POST directly to Salesforce** (standard library only; credentials come from env vars):
+
+```bash
+export SF_INSTANCE_URL="https://<your-domain>.my.salesforce.com"
+export SF_ACCESS_TOKEN="<access token>"   # optional: SF_API_VERSION (default v62.0)
+uv run eval-harness run --suite all --export-salesforce --repo view-agentic-adsales
+```
+
+`--export-salesforce` posts to `{SF_INSTANCE_URL}/services/data/{SF_API_VERSION}/sobjects/Eval_Run__c`. It exits with code 2 if the env vars are missing or Salesforce returns an error. A failed evaluation gate still exits with code 1.
