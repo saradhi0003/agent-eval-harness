@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "id": "dun_001",
+      "invoice_id": "INV-1001",
+      "invoice_amount": 1200.0,
+      "payments": [400.0, 200.0],
+      "expected_balance": 600.0,
+      "days_overdue": 45,
+      "escalation_threshold_days": 30,
+      "expected_escalation": true
+    },
+    {
+      "id": "dun_002",
+      "invoice_id": "INV-1002",
+      "invoice_amount": 250.0,
+      "payments": [250.0],
+      "expected_balance": 0.0,
+      "days_overdue": 0,
+      "escalation_threshold_days": 30,
+      "expected_escalation": false
+    },
+    {
+      "id": "dun_003",
+      "invoice_id": "INV-1003",
+      "invoice_amount": 800.0,
+      "payments": [100.0],
+      "expected_balance": 700.0,
+      "days_overdue": 12,
+      "escalation_threshold_days": 30,
+      "expected_escalation": false
+    }
+  ]
+}

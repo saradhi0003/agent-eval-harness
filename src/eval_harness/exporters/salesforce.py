@@ -26,6 +26,7 @@ SUITE_FIELDS = {
     "faults": "Fault_Sim__c",
     "trace": "Trace_Regression__c",
 }
+# Extra suites such as dunning stay in the JSON report; Eval_Run__c has no field for them.
 
 
 class SalesforceExportError(Exception):
@@ -92,7 +93,13 @@ def build_eval_run_record(
         "Run_Timestamp__c": timestamp or utc_timestamp(),
     }
     ran = [name for name in SUITE_FIELDS if name in suite_results]
-    gate_passed = bool(ran) and all(bool(suite_results[n].get("passed")) for n in ran)
+    extra = [
+        name for name, value in suite_results.items()
+        if name not in SUITE_FIELDS and isinstance(value, dict) and "passed" in value
+    ]
+    gate_passed = bool(ran or extra) and all(
+        bool(suite_results[n].get("passed")) for n in ran + extra
+    )
     record["Overall_Status__c"] = "PASS" if gate_passed else "FAIL"
     record["Gate_Passed__c"] = gate_passed
     for name, field in SUITE_FIELDS.items():

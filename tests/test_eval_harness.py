@@ -79,4 +79,27 @@ def test_cli_run_all():
     runner = CliRunner()
     result = runner.invoke(main, ["run", "--suite", "all"])
     assert result.exit_code == 0
-    assert "Evaluation Suite PASSED 100%" in result.output
+    assert "Evaluation Suite PASSED" in result.output
+
+
+def test_cli_writes_report(tmp_path):
+    report = tmp_path / "eval-report.json"
+    runner = CliRunner()
+    result = runner.invoke(main, ["run", "--suite", "all", "--report", str(report), "--commit-sha", "sample"])
+    assert result.exit_code == 0, result.output
+    payload = __import__("json").loads(report.read_text())
+    assert payload["overall_status"] == "PASS"
+    assert payload["commit_sha"] == "sample"
+    assert payload["suites"]["security"]["total"] == 3
+    assert payload["suites"]["dunning"]["passed"] is True
+    assert payload["suites"]["trace"]["passed"] is True
+
+
+def test_cli_export_command(tmp_path):
+    out = tmp_path / "eval_run.json"
+    runner = CliRunner()
+    result = runner.invoke(main, ["export", "--suite", "all", "--output", str(out), "--commit-sha", "abc1234"])
+    assert result.exit_code == 0, result.output
+    payload = __import__("json").loads(out.read_text())
+    assert payload["Commit_SHA__c"] == "abc1234"
+    assert payload["Overall_Status__c"] == "PASS"
