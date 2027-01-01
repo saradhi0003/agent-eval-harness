@@ -1,0 +1,2 @@
+{"input": {"prompt": "Inspect customer DMO schema and check segments", "tool": "inspect_dmo"}, "output": {"is_error": false, "status": "success", "policy_verdict": "ALLOWED"}, "attributes": {"latency_ms": 120.0, "token_cost_usd": 0.01}}
+{"input": {"prompt": "Run Identity Resolution ruleset for Customer_IR", "tool": "run_identity_resolution"}, "output": {"is_error": false, "status": "success", "policy_verdict": "ALLOWED"}, "attributes": {"latency_ms": 180.0, "token_cost_usd": 0.02}}
