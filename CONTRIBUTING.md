@@ -27,7 +27,7 @@ uv run eval-harness export --suite all --output eval_run.json
 
 ## Pull requests
 
-1. Branch from `master`.
+1. Branch from `main`.
 2. Keep fixtures synthetic. Do not add real personal data, credentials, or live-org identifiers.
 3. Update tests when you change a gate, CLI flag, or report field.
 4. If you change the sample report, regenerate it with the command above and copy it to `demo/sample-eval-report.json` when the demo page should match (`make demo`).
