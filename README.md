@@ -1,5 +1,7 @@
 # agent-eval-harness
 
+[![One-page overview](docs/one-pager.png)](docs/one-pager.png)
+
 Catch Data 360 lineage breaks, PII leaks, and agent-trace regressions in CI before an agent change is merged.
 
 [![CI](https://github.com/saradhi0003/agent-eval-harness/actions/workflows/ci.yml/badge.svg)](https://github.com/saradhi0003/agent-eval-harness/actions/workflows/ci.yml)
