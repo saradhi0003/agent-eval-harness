@@ -9,8 +9,6 @@ Deterministic pre-deploy evals for agent changes: lineage blast radius, PII and 
 
 **Demo:** static sample-report page in this repo — [`demo/index.html`](demo/index.html). Serve it locally (see [Quickstart](#quickstart)). GitHub Pages is not enabled, so there is no hosted demo URL.
 
-No walkthrough GIF is committed.
-
 ## Walkthrough
 
 **Real app: eval runs published to the View Buyers Experience Cloud site**
