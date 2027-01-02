@@ -11,7 +11,13 @@ Deterministic pre-deploy evals for agent changes: lineage blast radius, PII and 
 
 No walkthrough GIF is committed.
 
-<!-- walkthrough: pending real-app recording -->
+## Walkthrough
+
+**Real app: eval runs published to the View Buyers Experience Cloud site**
+
+[![Walkthrough poster: View Buyers Experience Cloud site](docs/demo/walkthrough-poster.png)](https://github.com/saradhi0003/agent-eval-harness/blob/main/docs/demo/walkthrough.mp4)
+
+Recorded from the live public Experience Cloud site https://orgfarm-70c7b7d620-dev-ed.develop.my.site.com/viewbuyers/ (fictional company, no sign-in). It shows the View Buyers site, a live chat with the buyer agent, and the Agent Evals page with evaluation runs and merge-gate results, including lineage blast radius, prompt-injection and PII checks, and fault simulation.
 
 [![One-page overview](docs/one-pager.png)](docs/one-pager.png)
 
